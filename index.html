@@ -3,177 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مؤسسة اقرأ — نظام الإدارة المتكامل</title>
+  <title>مؤسسة اقرأ الخاصة — نظام الإدارة المتكامل</title>
   <script src="https://tailwindcss.com"></script>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #f4f7f6; }
-    .tab-active { background-color: #0d9488 !important; color: white !important; font-weight: 700; }
-    .subtab-active { border-bottom: 3px solid #0d9488; color: #0f766e !important; font-weight: 700; }
+    :root {
+      --iqra-navy: #143d6b;
+      --iqra-navy-dark: #0e2c4d;
+      --iqra-sky: #e6f0f8;
+      --iqra-gold: #e5a93c;
+      --iqra-gold-light: #fdf6e7;
+    }
+    body { font-family: 'Cairo', sans-serif; background-color: #f0f5fa; color: #1e293b; }
+    .bg-iqra-navy { background-color: var(--iqra-navy); }
+    .text-iqra-navy { color: var(--iqra-navy); }
+    .bg-iqra-gold { background-color: var(--iqra-gold); }
+    .text-iqra-gold { color: var(--iqra-gold); }
+    .border-iqra-gold { border-color: var(--iqra-gold); }
+    .sec-pill-active { background-color: var(--iqra-gold); color: #0e2c4d; font-weight: 800; box-shadow: 0 2px 8px rgba(229,169,60,0.4); }
+    .nav-bottom-active { color: var(--iqra-navy); font-weight: 800; }
+    .nav-bottom-active .nav-icon { background-color: var(--iqra-sky); color: var(--iqra-navy); border: 1.5px solid var(--iqra-gold); }
   </style>
 </head>
-<body class="text-gray-800 pb-20">
+<body class="pb-24">
 
-  <header class="bg-teal-700 text-white p-4 shadow-md sticky top-0 z-30">
-    <div class="max-w-3xl mx-auto flex justify-between items-center">
-      <div>
-        <h1 class="text-xl font-extrabold">مؤسسة اقرأ التعليمية</h1>
-        <p class="text-xs text-teal-100">نظام الإدارة والمتابعة والتقييم</p>
+  <header class="bg-iqra-navy text-white pt-4 pb-5 px-4 rounded-b-3xl shadow-lg sticky top-0 z-30 border-b-4 border-iqra-gold">
+    <div class="max-w-2xl mx-auto space-y-3">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-full bg-white text-iqra-navy flex items-center justify-center font-black text-lg border-2 border-iqra-gold shadow">اقرأ</div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold leading-tight">مؤسسة اقرأ الخاصة</h1>
+            <p class="text-[11px] text-sky-200">للقرآن وعلومه واللغات • تأسست ٢٠١٦</p>
+          </div>
+        </div>
+        <span id="currentMonthBadge" class="bg-white/15 border border-white/25 text-xs px-3 py-1 rounded-full font-bold text-amber-300"></span>
       </div>
-      <span id="currentMonthBadge" class="bg-teal-800 text-xs px-3 py-1 rounded-full font-semibold"></span>
+
+      <div class="grid grid-cols-3 gap-1.5 bg-[#0e2c4d] p-1 rounded-2xl text-xs">
+        <button onclick="switchMainSection('nursery')" id="btn-sec-nursery" class="py-2 rounded-xl transition sec-pill-active">حضانة اقرأ</button>
+        <button onclick="switchMainSection('nabighin')" id="btn-sec-nabighin" class="py-2 rounded-xl transition text-sky-200">فصول النابغين</button>
+        <button onclick="switchMainSection('admin')" id="btn-sec-admin" class="py-2 rounded-xl transition text-sky-200">الإدارة والمالية</button>
+      </div>
     </div>
   </header>
 
-  <nav class="bg-white shadow-sm sticky top-[68px] z-20">
-    <div class="max-w-3xl mx-auto grid grid-cols-3 text-center text-sm">
-      <button onclick="switchMainSection('nursery')" id="btn-sec-nursery" class="py-3 transition tab-active">حضانة اقرأ</button>
-      <button onclick="switchMainSection('nabighin')" id="btn-sec-nabighin" class="py-3 transition text-gray-600">فصول النابغين</button>
-      <button onclick="switchMainSection('admin')" id="btn-sec-admin" class="py-3 transition text-gray-600">الإدارة والمالية</button>
+  <main class="max-w-2xl mx-auto p-4 space-y-4">
+
+    <div id="demoBanner" class="bg-[#fdf6e7] border border-amber-300 rounded-2xl p-3 text-xs text-amber-900 flex justify-between items-center gap-2 shadow-sm">
+      <span>★ تُعرض بيانات تجريبية للتوضيح. اضغط لمسحها والبدء ببيانات المؤسسة.</span>
+      <button onclick="clearDemoData()" class="bg-iqra-navy text-white px-3 py-1.5 rounded-xl font-bold shrink-0">مسح الأمثلة</button>
     </div>
-  </nav>
-
-  <main class="max-w-3xl mx-auto p-4 space-y-4">
-
-    <div id="demoBanner" class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex justify-between items-center gap-2">
-      <span>تُعرض حالياً بيانات تجريبية للتوضيح. يمكنك مسحها والبدء ببيانات مؤسستك.</span>
-      <button onclick="clearDemoData()" class="bg-amber-600 text-white px-3 py-1.5 rounded-lg font-bold shrink-0">مسح الأمثلة</button>
-    </div>
-
-    <div id="educationalSection" class="space-y-4">
-      <div class="bg-white rounded-xl shadow-sm flex overflow-x-auto text-xs sm:text-sm border">
-        <button onclick="switchSubTab('attendance')" id="sub-attendance" class="flex-1 py-3 px-2 whitespace-nowrap subtab-active">الحضور اليومي</button>
-        <button onclick="switchSubTab('students')" id="sub-students" class="flex-1 py-3 px-2 whitespace-nowrap text-gray-500">الطلاب</button>
-        <button onclick="switchSubTab('invoices')" id="sub-invoices" class="flex-1 py-3 px-2 whitespace-nowrap text-gray-500">الاشتراكات</button>
-        <button onclick="switchSubTab('evaluations')" id="sub-evaluations" class="flex-1 py-3 px-2 whitespace-nowrap text-gray-500">التقييم الشهري</button>
-        <button onclick="switchSubTab('whatsapp')" id="sub-whatsapp" class="flex-1 py-3 px-2 whitespace-nowrap text-gray-500">رسائل واتساب</button>
-      </div>
+        <div id="educationalSection" class="space-y-4">
 
       <section id="view-attendance" class="space-y-3">
-        <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-3">
           <div class="flex justify-between items-center">
-            <h2 class="font-bold text-teal-800">سجل الحضور والانصراف</h2>
-            <input type="date" id="attendanceDate" onchange="renderCurrentView()" class="border rounded-lg px-2 py-1 text-sm bg-gray-50">
+            <h2 class="font-extrabold text-iqra-navy">سجل الحضور اليومي</h2>
+            <input type="date" id="attendanceDate" onchange="renderCurrentView()" class="border border-sky-200 rounded-xl px-2.5 py-1 text-xs bg-sky-50/50 font-bold text-iqra-navy">
           </div>
           <div class="grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="bg-emerald-50 text-emerald-700 p-2 rounded-lg font-bold">حاضرون: <span id="attPresentCount">0</span></div>
-            <div class="bg-rose-50 text-rose-700 p-2 rounded-lg font-bold">غائبون: <span id="attAbsentCount">0</span></div>
-            <div class="bg-gray-100 text-gray-700 p-2 rounded-lg font-bold">لم يُسجّل: <span id="attPendingCount">0</span></div>
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-2.5 rounded-xl font-bold">حاضرون<div class="text-base font-black mt-0.5" id="attPresentCount">0</div></div>
+            <div class="bg-rose-50 border border-rose-200 text-rose-800 p-2.5 rounded-xl font-bold">غائبون<div class="text-base font-black mt-0.5" id="attAbsentCount">0</div></div>
+            <div class="bg-sky-50 border border-sky-200 text-iqra-navy p-2.5 rounded-xl font-bold">لم يُسجّل<div class="text-base font-black mt-0.5" id="attPendingCount">0</div></div>
           </div>
         </div>
         <div id="attendanceList" class="space-y-2"></div>
       </section>
 
       <section id="view-students" class="hidden space-y-3">
-        <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm">
+        <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-sky-100">
           <div>
-            <h2 class="font-bold text-teal-800" id="studentsHeaderTitle">قائمة الأطفال</h2>
-            <p class="text-xs text-gray-500">إضافة وتعديل البيانات والاشتراك الشهري</p>
+            <h2 class="font-extrabold text-iqra-navy" id="studentsHeaderTitle">قائمة الأطفال</h2>
+            <p class="text-xs text-slate-500">إدارة البيانات والاشتراكات الشهرية</p>
           </div>
-          <button onclick="openStudentModal()" class="bg-teal-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow">+ إضافة جديد</button>
+          <button onclick="openStudentModal()" class="bg-iqra-gold text-[#0e2c4d] px-4 py-2 rounded-xl text-xs font-black shadow-sm">+ إضافة جديد</button>
         </div>
         <div id="studentsList" class="space-y-2"></div>
       </section>
 
       <section id="view-invoices" class="hidden space-y-3">
-        <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-3">
           <div class="flex justify-between items-center">
-            <h2 class="font-bold text-teal-800">المتابعة المالية والاشتراكات</h2>
-            <input type="month" id="invoiceMonth" onchange="renderCurrentView()" class="border rounded-lg px-2 py-1 text-sm bg-gray-50">
+            <h2 class="font-extrabold text-iqra-navy">الاشتراكات والفواتير</h2>
+            <input type="month" id="invoiceMonth" onchange="renderCurrentView()" class="border border-sky-200 rounded-xl px-2.5 py-1 text-xs bg-sky-50/50 font-bold text-iqra-navy">
           </div>
-          <div class="grid grid-cols-2 gap-2 text-center text-sm">
-            <div class="bg-emerald-50 p-3 rounded-xl">
-              <div class="text-xs text-emerald-600">إجمالي المحصّل</div>
-              <div class="font-extrabold text-emerald-800 text-lg"><span id="invCollected">0</span> ج.م</div>
+          <div class="grid grid-cols-2 gap-2.5 text-center text-sm">
+            <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl">
+              <div class="text-xs text-iqra-navy font-bold">إجمالي المحصّل</div>
+              <div class="font-black text-iqra-navy text-lg mt-0.5"><span id="invCollected">0</span> ج.م</div>
             </div>
-            <div class="bg-rose-50 p-3 rounded-xl">
-              <div class="text-xs text-rose-600">المتأخرات المتبقية</div>
-              <div class="font-extrabold text-rose-800 text-lg"><span id="invPending">0</span> ج.م</div>
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+              <div class="text-xs text-amber-800 font-bold">المتأخرات المتبقية</div>
+              <div class="font-black text-rose-700 text-lg mt-0.5"><span id="invPending">0</span> ج.م</div>
             </div>
           </div>
         </div>
         <div id="invoicesList" class="space-y-2"></div>
       </section>
-            <section id="view-evaluations" class="hidden space-y-3">
-        <div class="bg-white p-4 rounded-xl shadow-sm flex justify-between items-center">
+
+      <section id="view-evaluations" class="hidden space-y-3">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 flex justify-between items-center">
           <div>
-            <h2 class="font-bold text-teal-800">التقييمات الشهرية والدرجات</h2>
-            <p class="text-xs text-gray-500">سجّل التقييم وأرسله لولي الأمر عبر واتساب</p>
+            <h2 class="font-extrabold text-iqra-navy">التقييمات الشهرية ★</h2>
+            <p class="text-xs text-slate-500">متابعة المستوى وإرسال النتيجة لولي الأمر</p>
           </div>
-          <input type="month" id="evalMonth" onchange="renderCurrentView()" class="border rounded-lg px-2 py-1 text-sm bg-gray-50">
+          <input type="month" id="evalMonth" onchange="renderCurrentView()" class="border border-sky-200 rounded-xl px-2.5 py-1 text-xs bg-sky-50/50 font-bold text-iqra-navy">
         </div>
         <div id="evaluationsList" class="space-y-2"></div>
       </section>
 
-      <section id="view-whatsapp" class="hidden bg-white p-4 rounded-xl shadow-sm space-y-4">
-        <h2 class="font-bold text-teal-800">إرسال رسائل رسمية لأولياء الأمور</h2>
+      <section id="view-whatsapp" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-4">
+        <h2 class="font-extrabold text-iqra-navy">رسائل التواصل الرسمية (واتساب)</h2>
         <div>
-          <label class="block text-xs font-bold mb-1">اختر الطالب / الطفل:</label>
-          <select id="waStudentSelect" onchange="generateWaMessage()" class="w-full border rounded-xl p-2.5 text-sm bg-gray-50"></select>
+          <label class="block text-xs font-bold text-iqra-navy mb-1">اختر الطالب / الطفل:</label>
+          <select id="waStudentSelect" onchange="generateWaMessage()" class="w-full border border-sky-200 rounded-xl p-2.5 text-sm bg-sky-50/40 font-semibold"></select>
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">نوع الرسالة:</label>
+          <label class="block text-xs font-bold text-iqra-navy mb-1">قالب الرسالة:</label>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button onclick="setWaTemplate('absence')" id="tpl-absence" class="border p-2 rounded-lg bg-teal-50 border-teal-500 font-bold">متابعة غياب</button>
-            <button onclick="setWaTemplate('payment')" id="tpl-payment" class="border p-2 rounded-lg">تذكير بالسداد</button>
-            <button onclick="setWaTemplate('supplies')" id="tpl-supplies" class="border p-2 rounded-lg">طلب مستلزمات</button>
-            <button onclick="setWaTemplate('thanks')" id="tpl-thanks" class="border p-2 rounded-lg">رسالة شكر وتقدير</button>
+            <button onclick="setWaTemplate('absence')" id="tpl-absence" class="border p-2.5 rounded-xl bg-sky-50 border-iqra-navy text-iqra-navy font-bold">متابعة غياب</button>
+            <button onclick="setWaTemplate('payment')" id="tpl-payment" class="border border-slate-200 p-2.5 rounded-xl">تذكير بالسداد</button>
+            <button onclick="setWaTemplate('supplies')" id="tpl-supplies" class="border border-slate-200 p-2.5 rounded-xl">طلب مستلزمات</button>
+            <button onclick="setWaTemplate('thanks')" id="tpl-thanks" class="border border-slate-200 p-2.5 rounded-xl">شهادة شكر وتقدير</button>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">نص الرسالة (قابل للتعديل):</label>
-          <textarea id="waMessageText" rows="5" class="w-full border rounded-xl p-3 text-sm bg-gray-50 leading-relaxed"></textarea>
+          <label class="block text-xs font-bold text-iqra-navy mb-1">نص الرسالة:</label>
+          <textarea id="waMessageText" rows="5" class="w-full border border-sky-200 rounded-xl p-3 text-sm bg-slate-50 leading-relaxed"></textarea>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyWaMessage()" class="bg-gray-200 text-gray-800 py-2.5 rounded-xl font-bold text-sm">نسخ الرسالة</button>
-          <button onclick="sendWaDirect()" class="bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-sm">إرسال عبر واتساب</button>
+          <button onclick="copyWaMessage()" class="bg-slate-100 text-iqra-navy border border-slate-200 py-2.5 rounded-xl font-bold text-sm">نسخ النص</button>
+          <button onclick="sendWaDirect()" class="bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-sm shadow">إرسال عبر واتساب</button>
         </div>
       </section>
     </div>
 
-    <div id="adminSection" class="hidden space-y-4">
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
+        <div id="adminSection" class="hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-3">
         <div class="flex justify-between items-center">
-          <h2 class="font-bold text-teal-800">الملخص المالي للمؤسسة</h2>
-          <input type="month" id="adminMonth" onchange="renderAdmin()" class="border rounded-lg px-2 py-1 text-sm bg-gray-50">
+          <h2 class="font-extrabold text-iqra-navy">الملخص المالي للمؤسسة</h2>
+          <input type="month" id="adminMonth" onchange="renderAdmin()" class="border border-sky-200 rounded-xl px-2.5 py-1 text-xs bg-sky-50/50 font-bold text-iqra-navy">
         </div>
         <div class="grid grid-cols-3 gap-2 text-center text-xs">
-          <div class="bg-teal-50 p-3 rounded-xl">
-            <div class="text-teal-700">صافي الحضانة</div>
-            <div class="font-extrabold text-teal-900 text-base mt-1"><span id="netNursery">0</span> ج.م</div>
+          <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl">
+            <div class="text-iqra-navy font-bold">صافي الحضانة</div>
+            <div class="font-black text-iqra-navy text-base mt-1"><span id="netNursery">0</span> ج.م</div>
           </div>
-          <div class="bg-indigo-50 p-3 rounded-xl">
-            <div class="text-indigo-700">صافي النابغين</div>
-            <div class="font-extrabold text-indigo-900 text-base mt-1"><span id="netNabighin">0</span> ج.م</div>
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+            <div class="text-amber-900 font-bold">صافي النابغين</div>
+            <div class="font-black text-amber-900 text-base mt-1"><span id="netNabighin">0</span> ج.م</div>
           </div>
-          <div class="bg-emerald-600 text-white p-3 rounded-xl">
-            <div>الإجمالي الصافي</div>
-            <div class="font-extrabold text-base mt-1"><span id="netTotal">0</span> ج.م</div>
+          <div class="bg-iqra-navy text-white p-3 rounded-2xl border-2 border-iqra-gold">
+            <div class="text-amber-300 font-bold">الإجمالي الصافي</div>
+            <div class="font-black text-base mt-1"><span id="netTotal">0</span> ج.م</div>
           </div>
         </div>
       </div>
 
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-3">
         <div class="flex justify-between items-center">
-          <h3 class="font-bold text-teal-800">المصروفات الشهرية</h3>
-          <button onclick="openExpenseModal()" class="bg-rose-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">+ تسجيل مصروف</button>
+          <h3 class="font-extrabold text-iqra-navy">المصروفات الشهرية</h3>
+          <button onclick="openExpenseModal()" class="bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">+ تسجيل مصروف</button>
         </div>
-        <div id="expensesList" class="space-y-2 text-sm text-gray-600"></div>
+        <div id="expensesList" class="space-y-2 text-sm text-slate-600"></div>
       </div>
 
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-3">
         <div class="flex justify-between items-center">
-          <h3 class="font-bold text-teal-800">فريق العمل والحضور اليومي</h3>
-          <button onclick="openStaffModal()" class="bg-teal-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">+ إضافة موظف</button>
+          <h3 class="font-extrabold text-iqra-navy">فريق العمل والحضور اليومي</h3>
+          <button onclick="openStaffModal()" class="bg-iqra-gold text-[#0e2c4d] px-3 py-1.5 rounded-xl text-xs font-black">+ إضافة موظف</button>
         </div>
         <div id="staffList" class="space-y-2 text-sm"></div>
       </div>
 
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
-        <h3 class="font-bold text-teal-800">التقارير والنسخ الاحتياطي</h3>
-        <button onclick="exportExcelCSV()" class="w-full bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-sm">تنزيل تقرير الشهر (ملف Excel)</button>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-3">
+        <h3 class="font-extrabold text-iqra-navy">التقارير والنسخ الاحتياطي</h3>
+        <button onclick="exportExcelCSV()" class="w-full bg-iqra-navy text-white py-2.5 rounded-xl font-bold text-sm border-b-2 border-iqra-gold">تنزيل تقرير الشهر (ملف Excel)</button>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button onclick="downloadBackup()" class="bg-gray-100 text-gray-800 py-2 rounded-xl text-xs font-bold border">حفظ نسخة احتياطية</button>
-          <label class="bg-gray-100 text-gray-800 py-2 rounded-xl text-xs font-bold border text-center cursor-pointer">
+          <button onclick="downloadBackup()" class="bg-sky-50 text-iqra-navy py-2 rounded-xl text-xs font-bold border border-sky-200">حفظ نسخة احتياطية</button>
+          <label class="bg-sky-50 text-iqra-navy py-2 rounded-xl text-xs font-bold border border-sky-200 text-center cursor-pointer">
             استرجاع نسخة
             <input type="file" accept=".json" onchange="restoreBackup(event)" class="hidden">
           </label>
@@ -182,78 +191,79 @@
     </div>
   </main>
 
-  <div id="studentModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3">
-      <h3 class="font-bold text-lg text-teal-800" id="studentModalTitle">إضافة طالب جديد</h3>
+  <nav id="bottomNavBar" class="fixed bottom-0 inset-x-0 bg-white border-t border-sky-200 shadow-[0_-4px_12px_rgba(20,61,107,0.08)] z-30">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 text-center py-1.5 text-[11px] text-slate-500">
+      <button onclick="switchSubTab('attendance')" id="sub-attendance" class="flex flex-col items-center gap-0.5 nav-bottom-active">
+        <span class="nav-icon px-3 py-1 rounded-full text-sm">📋</span><span>الحضور</span>
+      </button>
+      <button onclick="switchSubTab('students')" id="sub-students" class="flex flex-col items-center gap-0.5">
+        <span class="nav-icon px-3 py-1 rounded-full text-sm">👦</span><span>الطلاب</span>
+      </button>
+      <button onclick="switchSubTab('invoices')" id="sub-invoices" class="flex flex-col items-center gap-0.5">
+        <span class="nav-icon px-3 py-1 rounded-full text-sm">💳</span><span>الاشتراكات</span>
+      </button>
+      <button onclick="switchSubTab('evaluations')" id="sub-evaluations" class="flex flex-col items-center gap-0.5">
+        <span class="nav-icon px-3 py-1 rounded-full text-sm">⭐</span><span>التقييم</span>
+      </button>
+      <button onclick="switchSubTab('whatsapp')" id="sub-whatsapp" class="flex flex-col items-center gap-0.5">
+        <span class="nav-icon px-3 py-1 rounded-full text-sm">💬</span><span>واتساب</span>
+      </button>
+    </div>
+  </nav>
+    <div id="studentModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3 border-t-4 border-iqra-gold">
+      <h3 class="font-bold text-lg text-iqra-navy" id="studentModalTitle">إضافة طالب جديد</h3>
       <input type="hidden" id="editStudentId">
-      <div><label class="text-xs font-bold">الاسم بالكامل:</label><input type="text" id="stName" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
-      <div><label class="text-xs font-bold">المرحلة / الفصل:</label><input type="text" id="stLevel" placeholder="مثال: تمهيدي / الصف الثالث" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
-      <div><label class="text-xs font-bold">الاشتراك الشهري (ج.م):</label><input type="number" id="stFee" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
-      <div><label class="text-xs font-bold">رقم واتساب ولي الأمر:</label><input type="tel" id="stPhone" placeholder="010xxxxxxxx" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
+      <div><label class="text-xs font-bold">الاسم:</label><input type="text" id="stName" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
+      <div><label class="text-xs font-bold">المرحلة:</label><input type="text" id="stLevel" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
+      <div><label class="text-xs font-bold">الاشتراك:</label><input type="number" id="stFee" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
+      <div><label class="text-xs font-bold">الهاتف:</label><input type="tel" id="stPhone" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
       <div class="flex gap-2 pt-2">
-        <button onclick="closeModal('studentModal')" class="flex-1 bg-gray-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
-        <button onclick="saveStudent()" class="flex-1 bg-teal-600 text-white py-2 rounded-xl text-sm font-bold">حفظ البيانات</button>
+        <button onclick="closeModal('studentModal')" class="flex-1 bg-slate-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
+        <button onclick="saveStudent()" class="flex-1 bg-iqra-navy text-white py-2 rounded-xl text-sm font-bold">حفظ</button>
       </div>
     </div>
   </div>
-
   <div id="evalModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3 max-h-[90vh] overflow-y-auto">
-      <h3 class="font-bold text-lg text-teal-800">تقييم: <span id="evalStudentName"></span></h3>
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3 border-t-4 border-iqra-gold">
+      <h3 class="font-bold text-lg text-iqra-navy">تقييم: <span id="evalStudentName"></span></h3>
       <input type="hidden" id="evalStudentId">
-      <div id="evalFieldsContainer" class="space-y-3"></div>
-      <div><label class="text-xs font-bold">ملاحظات المعلمة:</label><textarea id="evalNotes" rows="2" class="w-full border rounded-xl p-2 text-sm mt-1"></textarea></div>
+      <div id="evalFieldsContainer" class="space-y-2"></div>
+      <div><label class="text-xs font-bold">ملاحظات:</label><textarea id="evalNotes" rows="2" class="w-full border rounded-xl p-2 text-sm mt-1"></textarea></div>
       <div class="flex gap-2 pt-2">
-        <button onclick="closeModal('evalModal')" class="flex-1 bg-gray-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
-        <button onclick="saveEvaluation()" class="flex-1 bg-teal-600 text-white py-2 rounded-xl text-sm font-bold">حفظ التقييم</button>
+        <button onclick="closeModal('evalModal')" class="flex-1 bg-slate-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
+        <button onclick="saveEvaluation()" class="flex-1 bg-iqra-navy text-white py-2 rounded-xl text-sm font-bold">حفظ</button>
       </div>
     </div>
   </div>
-
   <div id="expenseModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3">
-      <h3 class="font-bold text-lg text-teal-800">تسجيل مصروف جديد</h3>
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3 border-t-4 border-rose-500">
+      <h3 class="font-bold text-lg text-iqra-navy">مصروف جديد</h3>
       <div><label class="text-xs font-bold">التاريخ:</label><input type="date" id="expDate" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
-      <div><label class="text-xs font-bold">القسم التابع له:</label>
-        <select id="expSection" class="w-full border rounded-xl p-2 text-sm mt-1">
-          <option value="nursery">حضانة اقرأ</option>
-          <option value="nabighin">فصول النابغين</option>
-          <option value="shared">مشترك للمؤسسة</option>
-        </select>
-      </div>
-      <div><label class="text-xs font-bold">البند:</label>
-        <select id="expCategory" class="w-full border rounded-xl p-2 text-sm mt-1">
-          <option>رواتب</option><option>إيجار</option><option>كهرباء ومياه</option><option>مستلزمات تعليمية</option><option>صيانة</option><option>أخرى</option>
-        </select>
-      </div>
-      <div><label class="text-xs font-bold">المبلغ (ج.م):</label><input type="number" id="expAmount" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
-      <div><label class="text-xs font-bold">ملاحظة (اختياري):</label><input type="text" id="expNote" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
+      <div><label class="text-xs font-bold">القسم:</label><select id="expSection" class="w-full border rounded-xl p-2 text-sm mt-1"><option value="nursery">حضانة اقرأ</option><option value="nabighin">فصول النابغين</option><option value="shared">مشترك</option></select></div>
+      <div><label class="text-xs font-bold">البند:</label><select id="expCategory" class="w-full border rounded-xl p-2 text-sm mt-1"><option>رواتب</option><option>إيجار</option><option>مرافق</option><option>مستلزمات</option><option>أخرى</option></select></div>
+      <div><label class="text-xs font-bold">المبلغ:</label><input type="number" id="expAmount" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
+      <div><label class="text-xs font-bold">ملاحظة:</label><input type="text" id="expNote" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
       <div class="flex gap-2 pt-2">
-        <button onclick="closeModal('expenseModal')" class="flex-1 bg-gray-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
-        <button onclick="saveExpense()" class="flex-1 bg-rose-600 text-white py-2 rounded-xl text-sm font-bold">حفظ المصروف</button>
+        <button onclick="closeModal('expenseModal')" class="flex-1 bg-slate-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
+        <button onclick="saveExpense()" class="flex-1 bg-rose-600 text-white py-2 rounded-xl text-sm font-bold">حفظ</button>
       </div>
     </div>
   </div>
-
   <div id="staffModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3">
-      <h3 class="font-bold text-lg text-teal-800">إضافة عضو هيئة تدريس / موظف</h3>
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3 border-t-4 border-iqra-gold">
+      <h3 class="font-bold text-lg text-iqra-navy">إضافة موظف</h3>
       <div><label class="text-xs font-bold">الاسم:</label><input type="text" id="staffName" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
-      <div><label class="text-xs font-bold">الوظيفة:</label><input type="text" id="staffRole" placeholder="معلمة / مشرفة / إداري" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
-      <div><label class="text-xs font-bold">القسم:</label>
-        <select id="staffSec" class="w-full border rounded-xl p-2 text-sm mt-1">
-          <option>حضانة اقرأ</option><option>فصول النابغين</option><option>مشترك</option>
-              </select>
-      </div>
+      <div><label class="text-xs font-bold">الوظيفة:</label><input type="text" id="staffRole" class="w-full border rounded-xl p-2 text-sm mt-1"></div>
+      <div><label class="text-xs font-bold">القسم:</label><select id="staffSec" class="w-full border rounded-xl p-2 text-sm mt-1"><option>حضانة اقرأ</option><option>فصول النابغين</option><option>مشترك</option></select></div>
       <div class="flex gap-2 pt-2">
-        <button onclick="closeModal('staffModal')" class="flex-1 bg-gray-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
-        <button onclick="saveStaff()" class="flex-1 bg-teal-600 text-white py-2 rounded-xl text-sm font-bold">حفظ</button>
+        <button onclick="closeModal('staffModal')" class="flex-1 bg-slate-100 py-2 rounded-xl text-sm font-bold">إلغاء</button>
+        <button onclick="saveStaff()" class="flex-1 bg-iqra-navy text-white py-2 rounded-xl text-sm font-bold">حفظ</button>
       </div>
     </div>
   </div>
-
-<script>
-const STORAGE_KEY = 'iqra_foundation_db_v1';
+  <script>
+const STORAGE_KEY = 'iqra_foundation_db_v2';
 let currentSection = 'nursery';
 let currentSubTab = 'attendance';
 let currentWaTpl = 'absence';
@@ -272,7 +282,7 @@ let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
   attendance: {},
   payments: {},
   evaluations: {},
-  expenses: [{ id: 'e1', date: todayStr, section: 'nursery', category: 'مستلزمات تعليمية', amount: 250, note: 'أوراق وألوان' }],
+  expenses: [{ id: 'e1', date: todayStr, section: 'nursery', category: 'مستلزمات', amount: 250, note: 'أوراق وألوان' }],
   staff: [
     { id: 'st1', name: 'أ. فاطمة الزهراء', role: 'معلمة تأسيس', section: 'حضانة اقرأ' },
     { id: 'st2', name: 'أ. عبد الرحمن محمد', role: 'معلم لغة عربية', section: 'فصول النابغين' }
@@ -307,16 +317,18 @@ function switchMainSection(sec) {
   currentSection = sec;
   ['nursery', 'nabighin', 'admin'].forEach(s => {
     const btn = document.getElementById('btn-sec-' + s);
-    if (s === sec) { btn.classList.add('tab-active'); btn.classList.remove('text-gray-600'); }
-    else { btn.classList.remove('tab-active'); btn.classList.add('text-gray-600'); }
+    if (s === sec) { btn.classList.add('sec-pill-active'); btn.classList.remove('text-sky-200'); }
+    else { btn.classList.remove('sec-pill-active'); btn.classList.add('text-sky-200'); }
   });
   if (sec === 'admin') {
     document.getElementById('educationalSection').classList.add('hidden');
+    document.getElementById('bottomNavBar').classList.add('hidden');
     document.getElementById('adminSection').classList.remove('hidden');
     renderAdmin();
   } else {
     document.getElementById('adminSection').classList.add('hidden');
     document.getElementById('educationalSection').classList.remove('hidden');
+    document.getElementById('bottomNavBar').classList.remove('hidden');
     document.getElementById('studentsHeaderTitle').innerText = sec === 'nursery' ? 'أطفال حضانة اقرأ' : 'طلاب فصول النابغين';
     renderCurrentView();
   }
@@ -327,8 +339,8 @@ function switchSubTab(tab) {
   ['attendance', 'students', 'invoices', 'evaluations', 'whatsapp'].forEach(t => {
     const btn = document.getElementById('sub-' + t);
     const view = document.getElementById('view-' + t);
-    if (t === tab) { btn.classList.add('subtab-active'); btn.classList.remove('text-gray-500'); view.classList.remove('hidden'); }
-    else { btn.classList.remove('subtab-active'); btn.classList.add('text-gray-500'); view.classList.add('hidden'); }
+    if (t === tab) { btn.classList.add('nav-bottom-active'); view.classList.remove('hidden'); }
+    else { btn.classList.remove('nav-bottom-active'); view.classList.add('hidden'); }
   });
   renderCurrentView();
 }
@@ -351,7 +363,7 @@ function renderAttendance() {
   let present = 0, absent = 0, pending = 0;
   const container = document.getElementById('attendanceList');
   if (list.length === 0) {
-    container.innerHTML = `<div class="bg-white p-6 rounded-xl text-center text-gray-400 text-sm">لا يوجد طلاب مسجلون في هذا القسم بعد. انتقل لتبويب "الطلاب" لإضافتهم.</div>`;
+    container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-slate-400 text-sm border border-sky-100">لا يوجد طلاب مسجلون في هذا القسم بعد. انتقل لتبويب "الطلاب" لإضافتهم.</div>`;
     document.getElementById('attPresentCount').innerText = 0;
     document.getElementById('attAbsentCount').innerText = 0;
     document.getElementById('attPendingCount').innerText = 0;
@@ -360,7 +372,7 @@ function renderAttendance() {
   container.innerHTML = list.map(st => {
     const status = dayAtt[st.id];
     if (status === 'present') present++; else if (status === 'absent') absent++; else pending++;
-    return `<div class="bg-white p-3.5 rounded-xl shadow-sm flex justify-between items-center"><div><div class="font-bold text-sm">${st.name}</div><div class="text-xs text-gray-500">${st.level}</div></div><div class="flex gap-1.5 text-xs"><button onclick="setAttendance('${st.id}', 'present')" class="px-3 py-1.5 rounded-lg font-bold border ${status === 'present' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-gray-50 text-gray-600'}">حاضر</button><button onclick="setAttendance('${st.id}', 'absent')" class="px-3 py-1.5 rounded-lg font-bold border ${status === 'absent' ? 'bg-rose-600 text-white border-rose-600' : 'bg-gray-50 text-gray-600'}">غائب</button></div></div>`;
+    return `<div class="bg-white p-3.5 rounded-2xl shadow-sm border border-sky-100 flex justify-between items-center"><div><div class="font-bold text-sm text-iqra-navy">${st.name}</div><div class="text-xs text-slate-500">${st.level}</div></div><div class="flex gap-1.5 text-xs"><button onclick="setAttendance('${st.id}', 'present')" class="px-3 py-1.5 rounded-xl font-bold border ${status === 'present' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-600'}">حاضر</button><button onclick="setAttendance('${st.id}', 'absent')" class="px-3 py-1.5 rounded-xl font-bold border ${status === 'absent' ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-600'}">غائب</button></div></div>`;
   }).join('');
   document.getElementById('attPresentCount').innerText = present;
   document.getElementById('attAbsentCount').innerText = absent;
@@ -374,15 +386,14 @@ function setAttendance(stId, status) {
   saveDB();
   renderAttendance();
 }
-
 function renderStudents() {
   const list = getSectionStudents();
   const container = document.getElementById('studentsList');
   if (list.length === 0) {
-    container.innerHTML = `<div class="bg-white p-6 rounded-xl text-center text-gray-400 text-sm">اضغط على "+ إضافة جديد" لتسجيل أول طالب.</div>`;
+    container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-slate-400 text-sm border border-sky-100">اضغط على "+ إضافة جديد" لتسجيل أول طالب.</div>`;
     return;
   }
-  container.innerHTML = list.map(st => `<div class="bg-white p-4 rounded-xl shadow-sm flex justify-between items-center"><div><div class="font-bold text-sm text-gray-800">${st.name}</div><div class="text-xs text-gray-500 mt-0.5">${st.level} • الاشتراك: <span class="font-bold text-teal-700">${st.fee} ج.م</span></div><div class="text-xs text-gray-400 mt-0.5">هاتف ولي الأمر: ${st.phone || 'غير مسجل'}</div></div><div class="flex gap-2 text-xs"><button onclick="openStudentModal('${st.id}')" class="bg-gray-100 px-2.5 py-1.5 rounded-lg text-gray-700">تعديل</button><button onclick="deleteStudent('${st.id}')" class="bg-rose-50 px-2.5 py-1.5 rounded-lg text-rose-600">حذف</button></div></div>`).join('');
+  container.innerHTML = list.map(st => `<div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 flex justify-between items-center"><div><div class="font-bold text-sm text-iqra-navy">${st.name}</div><div class="text-xs text-slate-500 mt-0.5">${st.level} • الاشتراك: <span class="font-bold text-amber-700">${st.fee} ج.م</span></div><div class="text-xs text-slate-400 mt-0.5">هاتف ولي الأمر: ${st.phone || 'غير مسجل'}</div></div><div class="flex gap-2 text-xs"><button onclick="openStudentModal('${st.id}')" class="bg-sky-50 text-iqra-navy px-2.5 py-1.5 rounded-xl font-bold">تعديل</button><button onclick="deleteStudent('${st.id}')" class="bg-rose-50 px-2.5 py-1.5 rounded-xl text-rose-600 font-bold">حذف</button></div></div>`).join('');
 }
 
 function openStudentModal(id = '') {
@@ -428,7 +439,8 @@ function deleteStudent(id) {
   saveDB();
   renderStudents();
 }
-  function renderInvoices() {
+
+function renderInvoices() {
   const month = document.getElementById('invoiceMonth').value;
   const list = getSectionStudents();
   if (!db.payments[month]) db.payments[month] = {};
@@ -438,7 +450,7 @@ function deleteStudent(id) {
     const rec = db.payments[month][st.id] || { paid: false, customFee: st.fee };
     const amount = rec.customFee !== undefined ? rec.customFee : st.fee;
     if (rec.paid) collected += amount; else pending += amount;
-    return `<div class="bg-white p-3.5 rounded-xl shadow-sm flex justify-between items-center"><div><div class="font-bold text-sm">${st.name}</div><div class="text-xs text-gray-500">المطلوب: <span class="font-bold">${amount} ج.م</span> <button onclick="editMonthFee('${st.id}', ${amount})" class="text-teal-600 underline mr-1">(تعديل المبلغ)</button></div></div><button onclick="togglePayment('${st.id}', ${amount})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${rec.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-600 text-white'}">${rec.paid ? 'تم السداد ✓' : 'تسجيل سداد'}</button></div>`;
+    return `<div class="bg-white p-3.5 rounded-2xl shadow-sm border border-sky-100 flex justify-between items-center"><div><div class="font-bold text-sm text-iqra-navy">${st.name}</div><div class="text-xs text-slate-500">المطلوب: <span class="font-bold">${amount} ج.م</span> <button onclick="editMonthFee('${st.id}', ${amount})" class="text-amber-700 underline mr-1 font-semibold">(تعديل المبلغ)</button></div></div><button onclick="togglePayment('${st.id}', ${amount})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${rec.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-600 text-white'}">${rec.paid ? 'تم السداد ✓' : 'تسجيل سداد'}</button></div>`;
   }).join('');
   document.getElementById('invCollected').innerText = collected;
   document.getElementById('invPending').innerText = pending;
@@ -473,7 +485,7 @@ function renderEvaluations() {
   const container = document.getElementById('evaluationsList');
   container.innerHTML = list.map(st => {
     const ev = monthEvals[st.id];
-    return `<div class="bg-white p-4 rounded-xl shadow-sm space-y-2"><div class="flex justify-between items-center"><div><div class="font-bold text-sm">${st.name}</div><div class="text-xs text-gray-500">${st.level}</div></div><span class="text-xs px-2.5 py-1 rounded-full ${ev ? 'bg-teal-50 text-teal-700 font-bold' : 'bg-gray-100 text-gray-500'}">${ev ? 'تم التقييم ✓' : 'لم يُقيّم بعد'}</span></div><div class="flex gap-2 pt-1"><button onclick="openEvalModal('${st.id}')" class="flex-1 bg-teal-600 text-white py-2 rounded-lg text-xs font-bold">${ev ? 'تعديل التقييم' : 'إدخال التقييم'}</button>${ev ? `<button onclick="sendEvalWhatsapp('${st.id}')" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg text-xs font-bold">إرسال لولي الأمر</button>` : ''}</div></div>`;
+    return `<div class="bg-white p-4 rounded-2xl shadow-sm border border-sky-100 space-y-2"><div class="flex justify-between items-center"><div><div class="font-bold text-sm text-iqra-navy">${st.name}</div><div class="text-xs text-slate-500">${st.level}</div></div><span class="text-xs px-2.5 py-1 rounded-full ${ev ? 'bg-amber-100 text-amber-900 font-bold' : 'bg-slate-100 text-slate-500'}">${ev ? 'تم التقييم ★' : 'لم يُقيّم بعد'}</span></div><div class="flex gap-2 pt-1"><button onclick="openEvalModal('${st.id}')" class="flex-1 bg-iqra-navy text-white py-2 rounded-xl text-xs font-bold">${ev ? 'تعديل التقييم' : 'إدخال التقييم'}</button>${ev ? `<button onclick="sendEvalWhatsapp('${st.id}')" class="flex-1 bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold">إرسال لولي الأمر</button>` : ''}</div></div>`;
   }).join('');
 }
 
@@ -506,15 +518,14 @@ function saveEvaluation() {
   saveDB();
   closeModal('evalModal');
   renderEvaluations();
-}
-
-  function sendEvalWhatsapp(stId) {
+      }
+    function sendEvalWhatsapp(stId) {
   const month = document.getElementById('evalMonth').value;
   const st = db.students.find(s => s.id === stId);
   const ev = db.evaluations[month][stId];
   const secName = currentSection === 'nursery' ? 'حضانة اقرأ' : 'فصول النابغين';
   let details = Object.entries(ev.fields).map(([k, v]) => `- ${k}: ${v}${currentSection === 'nabighin' ? '/20' : ''}`).join('\n');
-  let msg = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: *${st.name}*\nنُرفق لسيادتكم التقييم الشهري لشهر (${month}) من *${secName} - مؤسسة اقرأ*:\n\n${details}\n`;
+  let msg = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: *${st.name}*\nنُرفق لسيادتكم التقييم الشهري لشهر (${month}) من *${secName} - مؤسسة اقرأ الخاصة*:\n\n${details}\n`;
   if (ev.notes) msg += `\nملاحظات المعلمة: ${ev.notes}\n`;
   msg += `\nمع تمنياتنا بدوام التفوق والنجاح.`;
   openWhatsappUrl(st.phone, msg);
@@ -531,8 +542,13 @@ function setWaTemplate(tpl) {
   currentWaTpl = tpl;
   ['absence', 'payment', 'supplies', 'thanks'].forEach(t => {
     const btn = document.getElementById('tpl-' + t);
-    if (t === tpl) btn.classList.add('bg-teal-50', 'border-teal-500', 'font-bold');
-    else btn.classList.remove('bg-teal-50', 'border-teal-500', 'font-bold');
+    if (t === tpl) {
+      btn.classList.add('bg-sky-50', 'border-iqra-navy', 'text-iqra-navy', 'font-bold');
+      btn.classList.remove('border-slate-200');
+    } else {
+      btn.classList.remove('bg-sky-50', 'border-iqra-navy', 'text-iqra-navy', 'font-bold');
+      btn.classList.add('border-slate-200');
+    }
   });
   generateWaMessage();
 }
@@ -543,10 +559,10 @@ function generateWaMessage() {
   if (!st) return;
   const secName = currentSection === 'nursery' ? 'حضانة اقرأ' : 'فصول النابغين';
   let text = '';
-  if (currentWaTpl === 'absence') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nنود الاطمئنان على صحتكم؛ حيث لاحظنا غياب (${st.name}) اليوم عن ${secName}. نرجو أن يكون المانع خيراً.\nإدارة مؤسسة اقرأ.`;
-  else if (currentWaTpl === 'payment') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nنُذكّر سيادتكم بلطف بموعد سداد الاشتراك الشهري المستحق لـ (${secName}) وقيمته (${st.fee} جنيه مصري).\nشاكرين لكم حسن تعاونكم.\nإدارة مؤسسة اقرأ.`;
-  else if (currentWaTpl === 'supplies') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nيرجى التكرم بإرسال المستلزمات والأدوات الخاصة بـ (${st.name}) غداً لاستكمال الأنشطة الدراسية في ${secName}.\nمع خالص التقدير، إدارة مؤسسة اقرأ.`;
-  else if (currentWaTpl === 'thanks') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nتتقدم إدارة ${secName} بمؤسسة اقرأ بخالص الشكر والتقدير لالتزام (${st.name}) وتفوقه الملحوظ. بارك الله فيكم.\nإدارة مؤسسة اقرأ.`;
+  if (currentWaTpl === 'absence') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nنود الاطمئنان على صحتكم؛ حيث لاحظنا غياب (${st.name}) اليوم عن ${secName}. نرجو أن يكون المانع خيراً.\nإدارة مؤسسة اقرأ الخاصة.`;
+  else if (currentWaTpl === 'payment') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nنُذكّر سيادتكم بلطف بموعد سداد الاشتراك الشهري المستحق لـ (${secName}) وقيمته (${st.fee} جنيه مصري).\nشاكرين لكم حسن تعاونكم.\nإدارة مؤسسة اقرأ الخاصة.`;
+  else if (currentWaTpl === 'supplies') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nيرجى التكرم بإرسال المستلزمات والأدوات الخاصة بـ (${st.name}) غداً لاستكمال الأنشطة الدراسية في ${secName}.\nمع خالص التقدير، إدارة مؤسسة اقرأ الخاصة.`;
+  else if (currentWaTpl === 'thanks') text = `السلام عليكم ورحمة الله وبركاته،\nولي أمر الطالب/ة: ${st.name}\nتتقدم إدارة ${secName} بمؤسسة اقرأ الخاصة بخالص الشكر والتقدير لالتزام (${st.name}) وتفوقه الملحوظ. بارك الله فيكم.\nإدارة مؤسسة اقرأ الخاصة.`;
   document.getElementById('waMessageText').value = text;
 }
 
@@ -594,13 +610,13 @@ function renderAdmin() {
   document.getElementById('netTotal').innerText = (incNursery + incNabighin) - (expNursery + expNabighin + expShared);
 
   const expContainer = document.getElementById('expensesList');
-  expContainer.innerHTML = monthExp.length ? monthExp.map(e => `<div class="flex justify-between items-center border-b pb-2"><div><span class="font-bold">${e.category}</span> <span class="text-xs text-gray-500">(${e.section === 'nursery' ? 'الحضانة' : e.section === 'nabighin' ? 'النابغين' : 'مشترك'})</span><div class="text-xs text-gray-400">${e.date} ${e.note ? '- ' + e.note : ''}</div></div><div class="flex items-center gap-2"><span class="font-bold text-rose-600">${e.amount} ج.م</span><button onclick="deleteExpense('${e.id}')" class="text-xs text-gray-400">✕</button></div></div>`).join('') : 'لا توجد مصروفات مسجلة لهذا الشهر.';
+  expContainer.innerHTML = monthExp.length ? monthExp.map(e => `<div class="flex justify-between items-center border-b border-sky-100 pb-2"><div><span class="font-bold text-iqra-navy">${e.category}</span> <span class="text-xs text-slate-500">(${e.section === 'nursery' ? 'الحضانة' : e.section === 'nabighin' ? 'النابغين' : 'مشترك'})</span><div class="text-xs text-slate-400">${e.date} ${e.note ? '- ' + e.note : ''}</div></div><div class="flex items-center gap-2"><span class="font-bold text-rose-600">${e.amount} ج.م</span><button onclick="deleteExpense('${e.id}')" class="text-xs text-slate-400">✕</button></div></div>`).join('') : '<div class="text-xs text-slate-400">لا توجد مصروفات مسجلة لهذا الشهر.</div>';
 
   const dayStaffAtt = db.staffAttendance[todayStr] || {};
   const staffContainer = document.getElementById('staffList');
   staffContainer.innerHTML = db.staff.map(st => {
     const status = dayStaffAtt[st.id];
-    return `<div class="flex justify-between items-center border-b pb-2"><div><div class="font-bold">${st.name}</div><div class="text-xs text-gray-500">${st.role} • ${st.section}</div></div><div class="flex gap-1 text-xs"><button onclick="setStaffAtt('${st.id}', 'present')" class="px-2 py-1 rounded ${status === 'present' ? 'bg-emerald-600 text-white' : 'bg-gray-100'}">حاضر</button><button onclick="setStaffAtt('${st.id}', 'absent')" class="px-2 py-1 rounded ${status === 'absent' ? 'bg-rose-600 text-white' : 'bg-gray-100'}">غائب</button><button onclick="setStaffAtt('${st.id}', 'leave')" class="px-2 py-1 rounded ${status === 'leave' ? 'bg-amber-500 text-white' : 'bg-gray-100'}">إجازة</button></div></div>`;
+    return `<div class="flex justify-between items-center border-b border-sky-100 pb-2"><div><div class="font-bold text-iqra-navy">${st.name}</div><div class="text-xs text-slate-500">${st.role} • ${st.section}</div></div><div class="flex gap-1 text-xs"><button onclick="setStaffAtt('${st.id}', 'present')" class="px-2 py-1 rounded-lg font-bold ${status === 'present' ? 'bg-emerald-600 text-white' : 'bg-slate-100'}">حاضر</button><button onclick="setStaffAtt('${st.id}', 'absent')" class="px-2 py-1 rounded-lg font-bold ${status === 'absent' ? 'bg-rose-600 text-white' : 'bg-slate-100'}">غائب</button><button onclick="setStaffAtt('${st.id}', 'leave')" class="px-2 py-1 rounded-lg font-bold ${status === 'leave' ? 'bg-amber-500 text-white' : 'bg-slate-100'}">إجازة</button></div></div>`;
   }).join('');
 }
 
